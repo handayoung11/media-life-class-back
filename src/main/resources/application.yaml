@@ -3,7 +3,7 @@ spring:
     name: miracle
 
   profiles:
-    active: prod
+    active: dev
 
   security:
     oauth2:
@@ -35,6 +35,11 @@ jwt:
   private.key: classpath:keys/app.key
   public.key: classpath:keys/app.pub
 
+supabase:
+  url: ENC(Vcqd+BQw1fZ3MHkAaLcjYDTAYf40nXip2Rlfe0BsYXC2sYjiMOtiEZ7k/aHfCO4aARXRxS19LdTfWjC79w/2m/Ry2+nvrL3wYjqNSJub757383uAkq0sLzcB1gVgoWyU)
+  secret-key: ENC(wO27axA7OI7iYKxlMLA6p1o0VIF5XpDqdqaI7G8nSVPwk6U8bfP/otdMm59pb2CYg+Qr2uSm2GQa2Jtn8wg1KJgGmBZSQac3on/AhrHoGFI=)
+  bucket: miracle_test
+
 ---
 # 실개발 환경 (prod)
 spring:
@@ -61,6 +66,9 @@ logging:
     root: info
     org.hibernate.SQL: warn
     org.hibernate.orm.jdbc.bind: warn
+
+supabase:
+  bucket: miracle
 ---
 # 로컬 개발 환경 (dev)
 spring:
