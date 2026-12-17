@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum FileType {
-    BASE_DIR("/ext"),
+    BASE_DIR("./ext"),
     MEDIA_DIR("media"),
     USER_DIR("user");
 

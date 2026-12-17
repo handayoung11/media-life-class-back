@@ -3,7 +3,7 @@ spring:
     name: miracle
 
   profiles:
-    active: dev
+    active: prod
 
   security:
     oauth2:
@@ -25,7 +25,7 @@ spring:
             client-id: ENC(rAARlmfuCQBlyoeWXRoFTynyJ6WqcYB/k1sNtfw4O0QFt9FmgAqT0STJYW/T25b4kG56DmfsnFOkMpPQVGYqQ1e4OBfMxeKIbbOlhNyfc88=)
             client-secret: ENC(Zu4KPt//oW2ZkMqCTUB+f47F9hqfCr8SgeE2NB0L9888jePOaCIRxaunGWqX2xwC7EwTkm9nKNvkfOmrU1Akg3Qdf/YSLf+tgvfjy6EcmkU=)
             client-authentication-method: client_secret_post
-            redirect-uri: http://localhost:8080/login/oauth2/code/kakao
+            redirect-uri: "{baseUrl}/login/oauth2/code/kakao"
             authorization-grant-type: authorization_code
             scope:
               - profile_nickname
@@ -35,8 +35,34 @@ jwt:
   private.key: classpath:keys/app.key
   public.key: classpath:keys/app.pub
 
-# 로컬 개발 환경 (dev)
 ---
+# 실개발 환경 (prod)
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  front: "https://media-life-class-front.vercel.app"
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ENC(jD3wl3ndGpw65lAK6QQ5vM0K2vz+YLxeK9DCEPsw90Elf9FtJdxm0K+5fLIspeRJ8RQbrYBovVbkqrENUOP4RKTq7jUI1yo72ZpirulsSTU=)
+    username: ENC(TFyLcTV6MIZ5b8EJzgNfl9mYWZnrlrK/rFB1QaJuqravSje/RMiKXVa5v/BitcjW)
+    password: ENC(LTBLMCN0rOZdx1j+tPgv+w94PUA9IfOqGQrOeXmeHvF+5qWllEgBCefvlYztWs8P)
+
+  jpa:
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    root: info
+    org.hibernate.SQL: warn
+    org.hibernate.orm.jdbc.bind: warn
+---
+# 로컬 개발 환경 (dev)
 spring:
   config:
     activate:
