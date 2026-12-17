@@ -67,6 +67,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/token/refresh").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/miracle").permitAll()
                         .requestMatchers(new RegexRequestMatcher("/file/(media|user)/.*", "GET")).permitAll()
                         .requestMatchers("/user/me").hasAnyRole("GUEST", "USER")
                         .anyRequest().hasAnyRole("USER", "ADMIN"))
@@ -116,6 +117,7 @@ public class SecurityConfig {
         // 허용할 Origin 설정
         List<String> allowedOrigins = new ArrayList<>();
         allowedOrigins.add("http://localhost:5173");
+        allowedOrigins.add("https://media-life-class-front.vercel.app");
         configuration.setAllowedOrigins(allowedOrigins);
 
         // 허용할 HTTP 메서드 설정
