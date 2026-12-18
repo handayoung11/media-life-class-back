@@ -42,7 +42,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DeleteTokensEx.class)
-    public ResponseEntity<Object> handleAuthException(DeleteTokensEx e, HttpServletResponse resp) throws Exception {
+    public ResponseEntity<Object> handleAuthException(DeleteTokensEx e, HttpServletResponse resp) {
         CookieUtils.deleteTokens(resp);
         return handleHttpClientErrorException(e.getExeption());
     }

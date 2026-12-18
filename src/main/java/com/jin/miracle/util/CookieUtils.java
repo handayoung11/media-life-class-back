@@ -18,8 +18,7 @@ public class CookieUtils {
     }
 
     public static void configTokenCookies(String token, String refreshToken, HttpServletResponse resp) {
-        Cookie cookie = makeSecuredCookie("token", token, REFRESH_EXPIRY_SEC);
-        resp.addCookie(cookie);
+        resp.addCookie(makeSecuredCookie("token", token, REFRESH_EXPIRY_SEC));
         resp.addCookie(makeSecuredCookie("refresh_token", refreshToken, REFRESH_EXPIRY_SEC));
     }
 
