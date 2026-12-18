@@ -1,0 +1,39 @@
+name: Wake up Cloudtype Services
+
+on:
+  schedule:
+    # UTC 기준 20시 = 한국 시간 새벽 5시
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+jobs:
+  start-services:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Cloudtype CLI
+        run: npm install -g @cloudtype/cli
+
+      - name: Login and Select Project
+        run: |
+          ctype login -t ${{ secrets.CLOUDTYPE_TOKEN }}
+          ctype use @handayoung11/media-life-class-back:main
+          ctype list
+
+      - name: Start MariaDB
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          envsubst < .cloudtype/mariadb.yml > mariadb.yml
+          ctype apply -f mariadb.yml
+
+      - name: Wait for DB initialization
+        run: sleep 15
+
+      - name: Start Backend Server
+        run: ctype apply -f .cloudtype/backend.yml
+
+      - name: Check Status
+        run: ctype list

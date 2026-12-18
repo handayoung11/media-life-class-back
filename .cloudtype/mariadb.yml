@@ -1,0 +1,6 @@
+name: mariadb
+app: mariadb@11.2
+options:
+  rootpassword: $DB_PASSWORD
+context:
+  preset: mariadb

@@ -1,0 +1,13 @@
+name: media-life-class-back
+app: java@17
+options:
+  ports: "8080"
+  builder: temurin
+  env:
+    - name: JASYPT_ENCRYPTOR_PASSWORD
+      secret: encryptor_pw
+  buildenv: []
+context:
+  git:
+    url: https://github.com/handayoung11/media-life-class-back.git
+    branch: main
