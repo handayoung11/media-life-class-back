@@ -68,6 +68,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/token/refresh").permitAll()
                         .requestMatchers(HttpMethod.GET, "/miracle").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/miracle/{id:[0-9]+}").permitAll()
                         .requestMatchers(new RegexRequestMatcher("/file/(media|user)/.*", "GET")).permitAll()
                         .requestMatchers("/user/me").hasAnyRole("GUEST", "USER")
                         .anyRequest().hasAnyRole("USER", "ADMIN"))
